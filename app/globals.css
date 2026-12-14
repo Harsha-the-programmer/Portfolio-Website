@@ -474,7 +474,7 @@ button { color: inherit; }
   .heading-note { max-width: 300px; }
 }
 @media (max-width: 700px) {
-  .projects-section { padding-left: 40px; padding-right: 40px; max-width: calc(480px + 80px); padding-top: 38px; padding-bottom: 50px; }
+  .projects-section { padding-left: 40px; padding-right: 40px; max-width: 100%; padding-top: 38px; padding-bottom: 50px; }
   .section-index { gap: 13px; font-size: 10px; letter-spacing: 0.15em; }
   .index-rule { width: 42px; }
   .projects-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin: 43px 0 29px; }
@@ -529,6 +529,7 @@ button { color: inherit; }
   .roadmap-detail { padding: 8px 0; }
   .achievements-container { width: 100%; }
   .dashboard-award-ribbon { width: 280px; top: -19px; right: -24px; }
+  .dashboard-overview .dashboard-award-ribbon { top: -26px; right: -30px; }
   .dashboard-topbar,
   .overview-topbar { min-height: 104px; height: auto; align-items: flex-end; padding: 57px 10px 8px; }
   .dashboard-topbar > .status-badge,
