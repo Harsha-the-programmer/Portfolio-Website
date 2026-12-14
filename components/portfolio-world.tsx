@@ -445,12 +445,14 @@ function AirittDashboard() {
   const overviewMode = activeTab !== 'vision'
   return (
     <section className={`dashboard ${overviewMode ? 'dashboard-overview' : ''}`} id="airitt-details" aria-label="Airitt venture details">
+      <div className="dashboard-award-ribbon" aria-label="Shark Tank 2026 Winner">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-gw9NeJpoQuNE1pLsbm7G0a4BOzfPRM.png" alt="Shark Tank 2026 Winner Award" loading="lazy" />
+      </div>
       <div className={`dashboard-topbar ${overviewMode ? 'overview-topbar' : ''}`}>
         {overviewMode && <span className="dashboard-kicker">Airitt / Venture Overview</span>}
         <div className="tab-list" role="tablist" aria-label="Airitt details">
           {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab" id={`tab-${tab.id}`} aria-selected={activeTab === tab.id} aria-controls="venture-panel" className={`dashboard-tab ${activeTab === tab.id ? 'active' : ''}`} onClick={() => setActiveTab(tab.id)}><span className="tab-number">{index === 0 && <i />}{tab.number}</span>{tab.label}</button>)}
         </div>
-        <StatusBadge />
       </div>
       <div className="dashboard-content" role="tabpanel" id="venture-panel" aria-labelledby={`tab-${activeTab}`} key={activeTab}>
         {activeTab === 'vision' ? <VisionPanel /> : activeTab === 'engineering' ? <EngineeringPanel /> : <RoadmapPanel />}
@@ -511,6 +513,7 @@ const links = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
   { label: 'The Lab', href: '#lab' },
   { label: 'Milestones', href: '#milestones' },
 ]
@@ -615,7 +618,7 @@ function AchievementSection() {
                 {achievement.className === 'feature' ? 'UP THE WIRE' : achievement.className === 'leadership' ? 'MUN TECH' : 'CAMBRIDGE'}
               </span>
             </div>
-          </details>
+            </details>
         ))}
       </div>
 
@@ -623,6 +626,102 @@ function AchievementSection() {
         More milestones ahead <ArrowUpRight aria-hidden="true" />
       </a>
     </div>
+    </section>
+    )
+  }
+
+
+function ExperienceSection() {
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const card = cardRef.current
+    if (!card) return
+
+    const handlePointerMove = (e: React.PointerEvent) => {
+      const r = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      card.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }
+
+    card.addEventListener('pointermove', handlePointerMove)
+    return () => card.removeEventListener('pointermove', handlePointerMove)
+  }, [])
+
+  return (
+    <section className="experience-section" id="experience" aria-labelledby="exp-title">
+      <div className="experience-bg-lines" aria-hidden="true">
+        <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="exp-lg1" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stopColor="#7c4dff" stopOpacity="0.7" />
+              <stop offset="1" stopColor="#7c4dff" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="exp-lg2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stopColor="#7c4dff" stopOpacity="0.05" />
+              <stop offset="1" stopColor="#7c4dff" stopOpacity="0.5" />
+            </linearGradient>
+          </defs>
+          <path d="M0 272 C 200 230, 380 140, 470 0" fill="none" stroke="url(#exp-lg1)" strokeWidth="1.5" />
+          <path d="M1420 470 C 1500 360, 1580 300, 1672 270" fill="none" stroke="url(#exp-lg2)" strokeWidth="1.2" />
+          <path d="M1290 941 C 1450 880, 1600 800, 1672 640" fill="none" stroke="url(#exp-lg2)" strokeWidth="1.2" />
+          <circle r="4" fill="#6d4ae0"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0.55;0.8;0.55" keyTimes="0;0.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"><mpath href="#exp-lg1" /></animateMotion></circle>
+          <circle r="4" fill="#5b3fc4"><animateMotion dur="11s" repeatCount="indefinite" keyPoints="0.2;0.5;0.2" keyTimes="0;0.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"><mpath href="#exp-lg2" /></animateMotion></circle>
+          <circle r="4" fill="#5b3fc4"><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0.3;0.6;0.3" keyTimes="0;0.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"><mpath href="#exp-lg2" /></animateMotion></circle>
+        </svg>
+      </div>
+
+      <div className="experience-content">
+        <div className="experience-badge-row reveal d1">
+          <span className="experience-line left" />
+          <span className="experience-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="7" width="18" height="13" rx="2.5" />
+              <path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7" />
+              <path d="M3 12h7" /><path d="M14 12h7" /><rect x="10.5" y="11" width="3" height="2.5" rx=".6" />
+            </svg>
+            Experience
+          </span>
+          <span className="experience-line right" />
+        </div>
+
+        <h2 id="exp-title" className="experience-title reveal d2">Professional <span className="experience-accent">Experience</span></h2>
+        <p className="experience-subtitle reveal d3">My journey in the tech world so far.</p>
+
+        <article ref={cardRef} className="experience-card reveal d4">
+          <div className="experience-spotlight" />
+          <div className="experience-logo-tile">
+            <span className="experience-logo" role="img" aria-label="Inspiredge logo">Inspiredge
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" aria-hidden="true"><path d="M5 19 19 5" /><path d="M8 5h11v11" /></svg>
+            </span>
+          </div>
+
+          <span className="experience-divider" aria-hidden="true" />
+
+          <div className="experience-info">
+            <h3>Python Programmer Intern</h3>
+            <div className="experience-meta">
+              <span>Inspiredge</span>
+              <span className="experience-dot" aria-hidden="true" />
+              <span className="experience-dur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17" /><path d="M8 3v4" /><path d="M16 3v4" />
+                  <path d="M7.5 13.5h.01M10.5 13.5h.01M13.5 13.5h.01M16.5 13.5h.01M7.5 16.5h.01M10.5 16.5h.01M13.5 16.5h.01" strokeWidth="2" />
+                </svg>
+                3 Months
+              </span>
+            </div>
+            <p className="experience-desc">Gained hands-on experience in Python development within a professional environment.</p>
+          </div>
+
+          <svg className="experience-py" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" role="img" aria-label="Python">
+            <path d="M18.5 4h7A6.5 6.5 0 0 1 32 10.5v9a5 5 0 0 1-5 5h-8.5a5.5 5.5 0 0 0-5.5 5.5v4.5H10a6.5 6.5 0 0 1-6.5-6.5v-4.5A6.5 6.5 0 0 1 10 17.5h13V15H13v-4.5A6.5 6.5 0 0 1 18.5 4Z" />
+            <path d="M18.5 4h7A6.5 6.5 0 0 1 32 10.5v9a5 5 0 0 1-5 5h-8.5a5.5 5.5 0 0 0-5.5 5.5v4.5H10a6.5 6.5 0 0 1-6.5-6.5v-4.5A6.5 6.5 0 0 1 10 17.5h13V15H13v-4.5A6.5 6.5 0 0 1 18.5 4Z" transform="rotate(180 24 24)" />
+            <circle cx="18.5" cy="9.5" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="29.5" cy="38.5" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </article>
+      </div>
     </section>
   )
 }
@@ -650,77 +749,75 @@ function ProjectsSection() {
   }, [])
 
   return (
-    <main className="projects-page">
-      <section
-        ref={sectionRef}
-        className={`projects-section${visible ? ' is-visible' : ''}`}
-        id="projects"
-        aria-labelledby="projects-title"
-      >
-        <div className="section-index" aria-label="Section 2, selected work, one of three">
-          <span>02 / Selected Work</span>
-          <span className="index-rule" aria-hidden="true" />
-          <span className="index-count">01 — 03</span>
+    <section
+      ref={sectionRef}
+      className={`projects-section${visible ? ' is-visible' : ''}`}
+      id="projects"
+      aria-labelledby="projects-title"
+    >
+      <div className="section-index" aria-label="Section 2, selected work, one of three">
+        <span>02 / Selected Work</span>
+        <span className="index-rule" aria-hidden="true" />
+        <span className="index-count">01 — 03</span>
+      </div>
+
+      <header className="projects-heading">
+        <div>
+          <p className="eyebrow">Selected Projects</p>
+          <h1 id="projects-title">Things I&apos;ve <span>built.</span></h1>
         </div>
+        <p className="heading-note">A few projects I&apos;ve been shaping — from fresh ideas to real-world solutions.</p>
+      </header>
 
-        <header className="projects-heading">
-          <div>
-            <p className="eyebrow">Selected Projects</p>
-            <h1 id="projects-title">Things I&apos;ve <span>built.</span></h1>
-          </div>
-          <p className="heading-note">A few projects I&apos;ve been shaping — from fresh ideas to real-world solutions.</p>
-        </header>
-
-        <div className="project-grid">
-          {projects.map((project, index) => (
-            <article className="project-card" key={project.name} style={{ ['--card-order' as string]: index }}>
-              <a
-                className="project-art"
-                href={`https://example.com/projects/${project.name.toLowerCase()}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${project.name} project (placeholder link)`}
-              >
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  fill
-                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  className={`project-image${index > 0 ? ' project-image--source-frame' : ''}`}
-                  priority={index === 0}
-                />
-              </a>
-              <div className="project-info">
-                <p className="project-category">{project.category}</p>
-                <div className="project-title-row">
-                  <h2>{project.name}</h2>
-                  <a
-                    className="project-link"
-                    href={project.url || `https://example.com/projects/${project.name.toLowerCase()}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open ${project.name} project`}
-                  >
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </div>
-                <p className="project-description">{project.description}</p>
-                <ul className="technology-list" aria-label={`${project.name} technologies`}>
-                  {project.technologies.map((technology) => (
-                    <li key={technology}>{technology}</li>
-                  ))}
-                </ul>
+      <div className="project-grid">
+        {projects.map((project, index) => (
+          <article className="project-card" key={project.name} style={{ ['--card-order' as string]: index }}>
+            <a
+              className="project-art"
+              href={project.url || `https://example.com/projects/${project.name.toLowerCase()}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${project.name} project`}
+            >
+              <Image
+                src={project.image}
+                alt={project.alt}
+                fill
+                sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                className={`project-image${index > 0 ? ' project-image--source-frame' : ''}`}
+                priority={index === 0}
+              />
+            </a>
+            <div className="project-info">
+              <p className="project-category">{project.category}</p>
+              <div className="project-title-row">
+                <h2>{project.name}</h2>
+                <a
+                  className="project-link"
+                  href={project.url || `https://example.com/projects/${project.name.toLowerCase()}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${project.name} project`}
+                >
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
               </div>
-            </article>
-          ))}
-        </div>
+              <p className="project-description">{project.description}</p>
+              <ul className="technology-list" aria-label={`${project.name} technologies`}>
+                {project.technologies.map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
 
-        <a className="projects-cta" href="#contact">
-          <span>Have a project in mind? Let&apos;s build it together</span>
-          <ArrowRight aria-hidden="true" />
-        </a>
-      </section>
-    </main>
+      <a className="projects-cta" href="#contact">
+        <span>Have a project in mind? Let&apos;s build it together</span>
+        <ArrowRight aria-hidden="true" />
+      </a>
+    </section>
   )
 }
 
@@ -803,6 +900,8 @@ export default function PortfolioWorld() {
       </section>
 
       <ProjectsSection />
+
+      <ExperienceSection />
 
       <section className="content-section lab-section" id="lab">
         <div className="venture-page" id="airitt">
