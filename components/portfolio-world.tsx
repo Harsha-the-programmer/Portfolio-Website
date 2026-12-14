@@ -445,9 +445,11 @@ function AirittDashboard() {
   const overviewMode = activeTab !== 'vision'
   return (
     <section className={`dashboard ${overviewMode ? 'dashboard-overview' : ''}`} id="airitt-details" aria-label="Airitt venture details">
-      <div className="dashboard-award-ribbon" aria-label="Shark Tank 2026 Winner">
-        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-gw9NeJpoQuNE1pLsbm7G0a4BOzfPRM.png" alt="Shark Tank 2026 Winner Award" loading="lazy" />
-      </div>
+      <img
+        className="dashboard-award-ribbon"
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-gw9NeJpoQuNE1pLsbm7G0a4BOzfPRM.png"
+        alt="Winner, Idea of Stork Tank 2026 at Skill Stork International School"
+      />
       <div className={`dashboard-topbar ${overviewMode ? 'overview-topbar' : ''}`}>
         {overviewMode && <span className="dashboard-kicker">Airitt / Venture Overview</span>}
         <div className="tab-list" role="tablist" aria-label="Airitt details">

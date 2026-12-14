@@ -164,8 +164,7 @@ button { color: inherit; }
 .discover-link { display: flex; width: fit-content; align-items: center; gap: 13px; margin-top: 27px; padding-bottom: 9px; color: #c8d4ff; border-bottom: 1px solid rgba(119, 148, 255, .47); font-size: 16px; text-decoration: none; transition: color .2s, gap .2s; }
 .discover-link:hover { color: #fff; gap: 18px; }
 .dashboard { min-width: 0; overflow: hidden; border: 1px solid rgba(133, 151, 255, .62); border-radius: 23px; background: linear-gradient(140deg, rgba(14, 20, 39, .92), rgba(9, 13, 26, .94)); box-shadow: 0 0 0 1px rgba(96, 112, 212, .09), 0 26px 90px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(210, 220, 255, .08); position: relative; }
-.dashboard-award-ribbon { position: absolute; top: -8px; right: -8px; z-index: 10; width: 92px; height: 92px; filter: drop-shadow(0 0 12px rgba(255, 172, 49, 0.6)) drop-shadow(0 4px 16px rgba(255, 172, 49, 0.3)); pointer-events: none; }
-.dashboard-award-ribbon img { width: 100%; height: 100%; object-fit: contain; }
+.dashboard-award-ribbon { position: absolute; top: -8px; right: -8px; z-index: 10; width: 92px; height: 92px; filter: drop-shadow(0 0 12px rgba(255, 172, 49, 0.6)) drop-shadow(0 4px 16px rgba(255, 172, 49, 0.3)); pointer-events: none; object-fit: contain; }
 .dashboard-topbar { height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 17px; border-bottom: 1px solid rgba(129, 149, 235, .13); position: relative; z-index: 5; }
 .tab-list { display: flex; height: 100%; align-items: center; gap: clamp(15px, 2vw, 35px); }
 .dashboard-tab { position: relative; display: flex; height: 38px; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid transparent; border-radius: 30px; color: #a4b1cd; background: transparent; cursor: pointer; font-size: 11px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; transition: background .25s, border-color .25s, color .25s; }
