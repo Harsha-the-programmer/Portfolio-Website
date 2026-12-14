@@ -158,8 +158,8 @@ button { color: inherit; }
 .intro-paragraph { max-width: 510px; margin: 0 0 21px; color: #b1bdd4; font-size: 17px; line-height: 1.7; letter-spacing: -.018em; }
 .second-paragraph { margin-top: 20px; }
 .status-badge { width: fit-content; display: inline-flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 16px; color: #a796ff; border: 1px solid rgba(104, 71, 255, .25); border-radius: 99px; background: rgba(52, 29, 143, .35); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.intro .status-badge { margin-top: 20px; color: #ffae48; border-color: rgba(244, 149, 35, .2); background: rgba(66, 41, 17, .22); }
-.intro .status-badge .status-light { background: #ffb544; --indicator-glow: rgba(250, 172, 49, .65); box-shadow: 0 0 8px 2px var(--indicator-glow); }
+.intro .status-badge { margin-top: 20px; color: #a796ff; border-color: rgba(104, 71, 255, .25); background: rgba(52, 29, 143, .35); }
+.intro .status-badge .status-light { background: #a28aff; --indicator-glow: rgba(140, 107, 255, .7); box-shadow: 0 0 8px 2px var(--indicator-glow); }
 .status-light, .signal-dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; background: #a28aff; --indicator-glow: rgba(140, 107, 255, .7); box-shadow: 0 0 8px 2px var(--indicator-glow); animation: indicator-pulse 1.8s ease-in-out infinite; transform-origin: center; }
 .discover-link { display: flex; width: fit-content; align-items: center; gap: 13px; margin-top: 27px; padding-bottom: 9px; color: #c8d4ff; border-bottom: 1px solid rgba(119, 148, 255, .47); font-size: 16px; text-decoration: none; transition: color .2s, gap .2s; }
 .discover-link:hover { color: #fff; gap: 18px; }
