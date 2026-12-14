@@ -865,7 +865,7 @@ export default function PortfolioWorld() {
         <div className="hero-content">
           <div className="eyebrow"><Globe2 size={15} /><span>Ideas <i>·</i> Build <i>·</i> Innovate</span></div>
           <h1><span className="name-first">Harsha</span><br /><span className="name-last">Kamishetty</span></h1>
-          <p className="hero-tagline">Ideas into <span>reality.</span><b aria-hidden="true" /></p>
+          <p className="hero-tagline"><span className="tagline-typed">Ideas into <span className="tagline-accent">reality.</span></span><b aria-hidden="true" /></p>
           <p className="hero-description">I explore ideas, build technology and turn<br className="desktop-break" /> possibilities into reality.</p>
           <div className="hero-actions">
             <a href="#about" className="primary-cta">Explore My World <span className="cta-arrow"><ArrowRight size={20} /></span></a>
