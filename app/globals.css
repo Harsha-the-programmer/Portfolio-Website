@@ -229,7 +229,7 @@ button { color: inherit; }
 .roadmap-heading > p:last-child { max-width: 345px; margin: 14px 0 0; color: #a9b6ce; font-size: 13px; line-height: 1.65; }
 .roadmap-visual { height: 235px; }
 .roadmap-visual img { object-position: 50% 50%; }
-.original-drone-crop { position: absolute; inset: 0; background-image: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/airitt-yXW1rK0qpon3gALzhAccUrWINsBxpE.png'); background-repeat: no-repeat; background-size: contain; background-position: center; }
+.original-drone-crop { position: absolute; inset: 0; background-image: url('/airitt.png'); background-repeat: no-repeat; background-size: contain; background-position: center; }
 .overview-topbar { height: 54px; display: grid; grid-template-columns: minmax(150px, 1fr) auto minmax(132px, 1fr); gap: 14px; padding: 0 22px; }
 .dashboard-kicker { color: #91a9ff; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .overview-topbar .tab-list { justify-self: center; gap: 6px; }
