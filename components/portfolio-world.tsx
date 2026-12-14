@@ -455,6 +455,7 @@ function AirittDashboard() {
         <div className="tab-list" role="tablist" aria-label="Airitt details">
           {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab" id={`tab-${tab.id}`} aria-selected={activeTab === tab.id} aria-controls="venture-panel" className={`dashboard-tab ${activeTab === tab.id ? 'active' : ''}`} onClick={() => setActiveTab(tab.id)}><span className="tab-number">{index === 0 && <i />}{tab.number}</span>{tab.label}</button>)}
         </div>
+        <StatusBadge />
       </div>
       <div className="dashboard-content" role="tabpanel" id="venture-panel" aria-labelledby={`tab-${activeTab}`} key={activeTab}>
         {activeTab === 'vision' ? <VisionPanel /> : activeTab === 'engineering' ? <EngineeringPanel /> : <RoadmapPanel />}
