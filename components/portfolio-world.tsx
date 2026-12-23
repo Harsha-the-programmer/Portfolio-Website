@@ -3,30 +3,44 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import Image from 'next/image'
 import {
+  AirVent,
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   BatteryCharging,
   Box,
   BriefcaseBusiness,
+  CalendarClock,
   ChevronDown,
+  Cloud,
   Command,
   Compass,
+  Cpu,
   ExternalLink,
+  Fan,
   FlaskConical,
   Globe2,
   GraduationCap,
+  LayoutDashboard,
   Leaf,
+  Lightbulb,
   Mail,
   Menu,
   MapPin,
+  Minus,
   Navigation,
   Package,
+  Plus,
+  Power,
   Radio,
   Settings,
+  Server,
   Settings2,
   ShieldCheck,
+  Signal,
   Sparkles,
+  ToggleRight,
+  Tv,
   Weight,
   X,
 } from 'lucide-react'
@@ -464,6 +478,208 @@ function AirittDashboard() {
   )
 }
 
+const synveqMilestones = [
+  { title: 'IR Controller Prototype', status: 'Complete', state: 'complete' },
+  { title: 'Multi-Brand AC Control', status: 'In development', state: 'current' },
+  { title: 'Cloud Dashboard Integration', status: 'In development', state: 'current' },
+  { title: 'Smart Scheduling', status: 'Planned', state: 'planned' },
+  { title: 'Location-Based Automation', status: 'Planned', state: 'planned' },
+  { title: 'Smart Switchboards', status: 'Future', state: 'future' },
+  { title: 'AI Automation Ecosystem', status: 'Future', state: 'future' },
+]
+
+// x and y are percentages of the hub, shared by the nodes and the SVG links.
+const synveqNodes = [
+  { icon: AirVent, label: 'Air conditioners', x: 15, y: 17, current: true },
+  { icon: LayoutDashboard, label: 'Web dashboard', x: 11, y: 50, current: true },
+  { icon: Tv, label: 'Televisions', x: 15, y: 83 },
+  { icon: Lightbulb, label: 'Lights', x: 85, y: 17 },
+  { icon: Fan, label: 'Fans', x: 89, y: 50 },
+  { icon: ToggleRight, label: 'Switchboards', x: 85, y: 83 },
+]
+
+const synveqFlow = [
+  { icon: LayoutDashboard, title: 'Web Dashboard', detail: 'Next.js' },
+  { icon: Server, title: 'Backend', detail: 'FastAPI + Neon database' },
+  { icon: Cpu, title: 'ESP32 Controller', detail: 'Custom hardware, Wi-Fi' },
+  { icon: AirVent, title: 'Appliance', detail: 'Infrared' },
+]
+
+const synveqBrands = ['Daikin', 'Fujitsu / O-General', 'LG', 'Haier', 'Mitsubishi Heavy']
+const synveqModes = ['Cool', 'Dry', 'Fan', 'Auto']
+const synveqFanSpeeds = ['Low', 'Medium', 'High']
+
+const synveqTabs = [
+  { id: 'vision', label: 'Vision', icon: Sparkles },
+  { id: 'engineering', label: 'Engineering', icon: Cpu },
+  { id: 'roadmap', label: 'Roadmap', icon: Signal },
+] as const
+
+const synveqFeatures = [
+  { icon: MapPin, title: 'Location-aware pre-cooling', description: 'Switch on an AC when you enter a configurable radius, so the room starts cooling before you arrive.' },
+  { icon: CalendarClock, title: 'Intelligent scheduling', description: 'Timers and schedules that switch compatible appliances on or off at specific times.' },
+  { icon: Sparkles, title: 'AI-powered routines', description: 'An automation engine that manages user-defined routines, preferences and contextual conditions.' },
+  { icon: ToggleRight, title: 'Smart switchboards', description: 'Connected switchboards for remotely controlling compatible lights, fans and other electrical appliances.' },
+  { icon: Tv, title: 'Multi-appliance control', description: 'Infrared control beyond ACs, extending to compatible televisions, fans and household electronics.' },
+  { icon: LayoutDashboard, title: 'Unified automation dashboard', description: 'One place to manage multiple controllers, appliances, switchboards and automation rules.' },
+  { icon: Leaf, title: 'Energy-conscious automation', description: 'Exploring intelligent switching and scheduling to reduce unnecessary appliance operation.' },
+]
+
+const synveqProducts = [
+  { name: 'Synveq IR', description: 'Infrared appliance controller', status: 'First product · In development', current: true },
+  { name: 'Synveq Switch', description: 'Smart switchboards', status: 'Proposed' },
+  { name: 'Synveq Hub', description: 'Centralized hardware controller', status: 'Proposed' },
+  { name: 'Synveq AI', description: 'Intelligent automation engine', status: 'Proposed' },
+  { name: 'Synveq Cloud', description: 'Remote device management platform', status: 'Proposed' },
+]
+
+function SynveqVisionPanel() {
+  return (
+    <>
+      <h3 className="synveq-panel-title">Turning conventional appliances into intelligent, <span>connected systems.</span></h3>
+      <p className="synveq-panel-intro">Universal infrared control and cloud-connected hardware, with a vision for AI-powered automation. It starts with Synveq IR.</p>
+      <div className="synveq-hub">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {synveqNodes.map(({ label, x, y, current }) => <g key={label} className={current ? 'is-current' : ''}>
+            <path className="synveq-link" d={`M50 50 L${x} ${y}`} />
+            {current && <path className="synveq-pulse" pathLength={100} d={`M50 50 L${x} ${y}`} />}
+          </g>)}
+        </svg>
+        <span className="synveq-ripple" aria-hidden="true" /><span className="synveq-ripple" aria-hidden="true" />
+        <div className="synveq-emblem" aria-hidden="true" />
+        <ul aria-label="Devices in the Synveq ecosystem">
+          {synveqNodes.map(({ icon: Icon, label, x, y, current }) => <li key={label} className={current ? 'is-current' : ''} style={{ left: `${x}%`, top: `${y}%` }}><span><Icon /></span>{label}<em className="sr-only">{current ? ' (in development)' : ' (future)'}</em></li>)}
+        </ul>
+        <p className="synveq-legend" aria-hidden="true"><span className="is-current">In development</span><span>Future</span></p>
+      </div>
+      <ul className="synveq-metrics">
+        <li><Radio /><div><strong>Multi-brand</strong><span>AC compatibility</span></div></li>
+        <li><Cloud /><div><strong>Cloud-connected</strong><span>Remote control</span></div></li>
+        <li><Sparkles /><div><strong>AI-ready</strong><span>Future automation</span></div></li>
+      </ul>
+    </>
+  )
+}
+
+function SynveqEngineeringPanel() {
+  const [brand, setBrand] = useState(synveqBrands[0])
+  const [power, setPower] = useState(true)
+  const [temperature, setTemperature] = useState(24)
+  const [mode, setMode] = useState(synveqModes[0])
+  const [fanSpeed, setFanSpeed] = useState(synveqFanSpeeds[1])
+  const [swing, setSwing] = useState(false)
+
+  return (
+    <>
+      <h3 className="synveq-panel-title">One tap, from the cloud <span>to the appliance.</span></h3>
+      <ol className="synveq-flow" aria-label="Synveq system architecture">
+        {synveqFlow.map(({ icon: Icon, title, detail }) => <li key={title}><span><Icon /></span><strong>{title}</strong><small>{detail}</small></li>)}
+      </ol>
+      <div className={`synveq-remote ${power ? 'is-on' : ''}`} role="group" aria-label="Synveq IR interface concept">
+        <div className="synveq-remote-head"><span>Synveq IR <em>Interface concept</em></span><button type="button" className="synveq-power" aria-pressed={power} aria-label="Power" onClick={() => setPower(!power)}><Power size={17} /></button></div>
+        <div className="synveq-chips" role="group" aria-label="AC brand">{synveqBrands.map((item) => <button type="button" key={item} aria-pressed={brand === item} onClick={() => setBrand(item)}>{item}</button>)}</div>
+        <fieldset disabled={!power}>
+          <div className="synveq-temperature">
+            <button type="button" aria-label="Lower temperature" disabled={temperature <= 16} onClick={() => setTemperature(temperature - 1)}><Minus size={17} /></button>
+            <output aria-label="Temperature">{power ? `${temperature}°` : 'Off'}</output>
+            <button type="button" aria-label="Raise temperature" disabled={temperature >= 30} onClick={() => setTemperature(temperature + 1)}><Plus size={17} /></button>
+          </div>
+          <div className="synveq-settings">
+            <div role="group" aria-label="Mode"><span>Mode</span>{synveqModes.map((item) => <button type="button" key={item} aria-pressed={mode === item} onClick={() => setMode(item)}>{item}</button>)}</div>
+            <div role="group" aria-label="Fan speed"><span>Fan</span>{synveqFanSpeeds.map((item) => <button type="button" key={item} aria-pressed={fanSpeed === item} onClick={() => setFanSpeed(item)}>{item}</button>)}</div>
+            <div role="group" aria-label="Swing"><span>Swing</span><button type="button" aria-pressed={swing} onClick={() => setSwing(!swing)}>{swing ? 'On' : 'Off'}</button></div>
+          </div>
+        </fieldset>
+      </div>
+      <a className="synveq-prototype" href="https://irblaster-private-frontend.vercel.app/dashboard" target="_blank" rel="noopener noreferrer"><span><strong>Open the working prototype</strong><small>The actual Synveq IR platform. Sign-in required.</small></span><ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+      <p className="synveq-note">The panel above is a demo and isn&apos;t connected to a device. The design also covers connectivity and command status, plus a physical button for manual control. Multi-brand support is still in development.</p>
+    </>
+  )
+}
+
+function SynveqRoadmapPanel() {
+  return (
+    <>
+      <h3 className="synveq-panel-title">A stronger signal <span>with every step.</span></h3>
+      <p className="synveq-panel-intro">Starting with one infrared controller and growing into a connected automation ecosystem.</p>
+      <ol className="synveq-signal" aria-label="Synveq roadmap">
+        {synveqMilestones.map((stage, index) => <li className={`is-${stage.state}`} key={stage.title} style={{ '--level': index + 1 } as CSSProperties}>
+          <i aria-hidden="true" />
+          <div><strong>{stage.title}</strong><small>{stage.status}</small></div>
+        </li>)}
+      </ol>
+    </>
+  )
+}
+
+function SynveqConsole() {
+  const [activeTab, setActiveTab] = useState<(typeof synveqTabs)[number]['id']>('vision')
+
+  return (
+    <section className="synveq-console" aria-label="Synveq venture details">
+      <div className="synveq-console-frame">
+        <div className="synveq-console-body">
+          <div className="synveq-rail" role="tablist" aria-label="Synveq details">
+            {synveqTabs.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="tab" id={`synveq-tab-${id}`} aria-selected={activeTab === id} aria-controls="synveq-panel" onClick={() => setActiveTab(id)}><Icon />{label}</button>)}
+          </div>
+          <div className="synveq-panel" role="tabpanel" id="synveq-panel" aria-labelledby={`synveq-tab-${activeTab}`} key={activeTab}>
+            {activeTab === 'vision' ? <SynveqVisionPanel /> : activeTab === 'engineering' ? <SynveqEngineeringPanel /> : <SynveqRoadmapPanel />}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SynveqModal({ onClose }: { onClose: () => void }) {
+  const closeButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButton.current?.focus()
+    return () => {
+      document.body.style.overflow = previousOverflow
+      opener?.focus({ preventScroll: true })
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      // The close button is the dialog's only control, so Tab stays on it.
+      if (event.key === 'Tab') {
+        event.preventDefault()
+        closeButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [onClose])
+
+  return (
+    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) { event.preventDefault(); onClose() } }}>
+      <section className="project-modal synveq-modal" role="dialog" aria-modal="true" aria-labelledby="synveq-modal-title">
+        <button ref={closeButton} className="modal-close" type="button" onClick={onClose} aria-label="Close Synveq details"><X size={18} /></button>
+        <div className="synveq-modal-scroll">
+          <div className="synveq-modal-art"><div className="synveq-logo" role="img" aria-label="Synveq — Intelligent Automation" /></div>
+          <h2 id="synveq-modal-title">Where Synveq is heading</h2>
+          <p>Synveq IR is the starting point. These are the long-term features and products we plan to explore as Synveq grows into a connected automation platform.</p>
+          <ul className="synveq-features">
+            {synveqFeatures.map(({ icon: Icon, title, description }) => <li key={title}><span><Icon size={17} /></span><div><h3>{title}</h3><p>{description}</p></div></li>)}
+          </ul>
+          <h3 className="synveq-products-title">Future product ecosystem</h3>
+          <ul className="synveq-products">
+            {synveqProducts.map((product) => <li className={product.current ? 'is-current' : ''} key={product.name}><strong>{product.name}</strong><span>{product.description}</span><small>{product.status}</small></li>)}
+          </ul>
+          <p className="synveq-modal-note">Proposed product names and planned features. None are commercially available yet.</p>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 
 const journal = [
   { date: 'FIELD NOTES · 06 MIN', title: 'Build the smallest thing that can teach you something', type: 'Process' },
@@ -828,6 +1044,7 @@ export default function PortfolioWorld() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeProject, setActiveProject] = useState<string | null>(null)
   const [activeLab, setActiveLab] = useState('Interfaces')
+  const [synveqOpen, setSynveqOpen] = useState(false)
 
   function moveScene(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === 'touch') return
@@ -924,6 +1141,21 @@ export default function PortfolioWorld() {
             </section>
             <AirittDashboard />
           </div>
+
+          <article className="synveq-row" id="synveq" aria-labelledby="synveq-title">
+            <div className="synveq-intro">
+              <div className="synveq-logo" role="img" aria-label="Synveq — Intelligent Automation" />
+              <p className="synveq-label">AI-powered automation</p>
+              <h2 id="synveq-title">Intelligence in<br /><span>every environment.</span></h2>
+              <p className="intro-paragraph">Meet Synveq — an intelligent automation venture building a connected ecosystem of hardware, cloud software and AI to make conventional appliances and electrical systems smarter.</p>
+              <p className="intro-paragraph">Starting with a custom infrared controller, Synveq aims to expand into smart switchboards, centralized device management and intelligent automation that adapts to everyday routines.</p>
+              <div className="synveq-actions">
+                <button type="button" className="synveq-explore" aria-haspopup="dialog" onClick={() => setSynveqOpen(true)}>Explore Synveq <ArrowUpRight size={18} /></button>
+                <StatusBadge />
+              </div>
+            </div>
+            <SynveqConsole />
+          </article>
         </div>
       </section>
 
@@ -935,6 +1167,8 @@ export default function PortfolioWorld() {
         <div className="contact-content"><p className="section-overline">Have a question, idea, or a strange little project?</p><h2>Let&apos;s make<br />something <span>matter.</span></h2><a className="primary-cta contact-cta" href="mailto:kamishettyharsha@gmail.com">Start a conversation <span className="cta-arrow"><ArrowRight size={20} /></span></a><p className="reply-note"><span className="live-dot" /> Usually somewhere online. Always up for a good idea.</p></div>
         <footer className="site-footer"><a className="wordmark" href="#home" aria-label="Back to top">HK</a><span>BUILT THROUGH CURIOSITY · © 2026 HARSHA KAMISHETTY</span><div className="footer-links"><a href="#home">BACK TO TOP <ArrowUpRight size={12} /></a><a href="mailto:hello@harshakamishetty.com">SAY HELLO <Mail size={12} /></a></div></footer>
       </section>
+
+      {synveqOpen && <SynveqModal onClose={() => setSynveqOpen(false)} />}
 
       {selectedProject && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveProject(null) }}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><button className="modal-close" type="button" onClick={() => setActiveProject(null)} aria-label="Close project details"><X size={18} /></button><div className={`project-modal-art ${selectedProject.visual}`}><span className="visual-orb" /><span className="visual-ring" /></div><p className="section-overline">{selectedProject.category} / {selectedProject.number}</p><h2 id="project-modal-title">{selectedProject.title}</h2><p>{selectedProject.description} This project is a frontend concept in progress — a snapshot of the questions and details I&apos;m currently exploring.</p><div className="tag-list">{selectedProject.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><button type="button" className="text-link modal-dismiss" onClick={() => setActiveProject(null)}>Back to the worlds <ArrowRight size={16} /></button></section></div>}
     </main>
