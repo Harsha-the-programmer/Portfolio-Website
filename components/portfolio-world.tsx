@@ -1165,7 +1165,7 @@ export default function PortfolioWorld() {
         <div className="contact-ambient" aria-hidden="true"><span className="contact-planet" /><span className="contact-ring" /></div>
         <div className="section-kicker"><span>05 / OPEN CHANNEL</span><span className="kicker-line" /><span>EARTH, FOR NOW</span></div>
         <div className="contact-content"><p className="section-overline">Have a question, idea, or a strange little project?</p><h2>Let&apos;s make<br />something <span>matter.</span></h2><a className="primary-cta contact-cta" href="mailto:kamishettyharsha@gmail.com">Start a conversation <span className="cta-arrow"><ArrowRight size={20} /></span></a><p className="reply-note"><span className="live-dot" /> Usually somewhere online. Always up for a good idea.</p></div>
-        <footer className="site-footer"><a className="wordmark" href="#home" aria-label="Back to top">HK</a><span>BUILT THROUGH CURIOSITY · © 2026 HARSHA KAMISHETTY</span><div className="footer-links"><a href="#home">BACK TO TOP <ArrowUpRight size={12} /></a><a href="mailto:hello@harshakamishetty.com">SAY HELLO <Mail size={12} /></a></div></footer>
+        <footer className="site-footer"><a className="wordmark" href="#home" aria-label="Back to top">HK</a><span>BUILT THROUGH CURIOSITY · © 2026 HARSHA KAMISHETTY</span><div className="footer-links"><a href="#home">BACK TO TOP <ArrowUpRight size={12} /></a><a href="mailto:kamishettyharsha@gmail.com">SAY HELLO <Mail size={12} /></a></div></footer>
       </section>
 
       {synveqOpen && <SynveqModal onClose={() => setSynveqOpen(false)} />}
