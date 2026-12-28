@@ -44,6 +44,8 @@ import {
   Weight,
   X,
 } from 'lucide-react'
+import { PortalDust, RoleConstellation, SpinningPlanet } from '@/components/scene-3d'
+import { SiteEffects } from '@/components/site-effects'
 
 const projects = [
   {
@@ -1065,6 +1067,7 @@ export default function PortfolioWorld() {
         <div className="hero-right-art" aria-hidden="true" />
         <div className="hero-stars" aria-hidden="true" />
         <div className="hero-vignette" aria-hidden="true" />
+        <PortalDust />
         <header className="site-header">
           <a className="wordmark" href="#home" aria-label="Harsha Kamishetty home">HK</a>
           <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
@@ -1111,6 +1114,7 @@ export default function PortfolioWorld() {
 
       <section className="content-section about-section" id="about">
         <div className="section-orbit orbit-one" aria-hidden="true" /><div className="section-orbit orbit-two" aria-hidden="true" />
+        <RoleConstellation />
         <div className="section-kicker"><span>01 / WHO I AM</span><span className="kicker-line" /></div>
         <div className="about-grid">
           <div><p className="section-overline">A curious mind, building in public.</p><h2>Developer.<br /><span>Entrepreneur</span>.<br />Explorer.</h2></div>
@@ -1162,11 +1166,13 @@ export default function PortfolioWorld() {
       <AchievementSection />
 
       <section className="contact-section" id="contact">
-        <div className="contact-ambient" aria-hidden="true"><span className="contact-planet" /><span className="contact-ring" /></div>
+        <div className="contact-ambient" aria-hidden="true"><span className="contact-planet" /><span className="contact-ring" /><SpinningPlanet /></div>
         <div className="section-kicker"><span>05 / OPEN CHANNEL</span><span className="kicker-line" /><span>EARTH, FOR NOW</span></div>
         <div className="contact-content"><p className="section-overline">Have a question, idea, or a strange little project?</p><h2>Let&apos;s make<br />something <span>matter.</span></h2><a className="primary-cta contact-cta" href="mailto:kamishettyharsha@gmail.com">Start a conversation <span className="cta-arrow"><ArrowRight size={20} /></span></a><p className="reply-note"><span className="live-dot" /> Usually somewhere online. Always up for a good idea.</p></div>
         <footer className="site-footer"><a className="wordmark" href="#home" aria-label="Back to top">HK</a><span>BUILT THROUGH CURIOSITY · © 2026 HARSHA KAMISHETTY</span><div className="footer-links"><a href="#home">BACK TO TOP <ArrowUpRight size={12} /></a><a href="mailto:kamishettyharsha@gmail.com">SAY HELLO <Mail size={12} /></a></div></footer>
       </section>
+
+      <SiteEffects />
 
       {synveqOpen && <SynveqModal onClose={() => setSynveqOpen(false)} />}
 

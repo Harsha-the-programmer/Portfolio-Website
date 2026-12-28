@@ -1758,3 +1758,40 @@ button { color: inherit; }
   .synveq-signal small { margin: 0; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .synveq-pulse, .synveq-ripple { display: none; } }
+
+/* Interactive layer: 3D scenes (scene-3d.tsx) and page effects (site-effects.tsx). */
+.fx-progress { position: fixed; z-index: 40; inset: 0 0 auto; height: 2px; pointer-events: none; transform: scaleX(var(--fx-progress, 0)); transform-origin: left; background: linear-gradient(90deg, #6d8bff, #a06bff); box-shadow: 0 0 12px rgba(130, 120, 255, .8); }
+
+.fx-portal-dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.fx-constellation { position: absolute; z-index: 0; left: 50.3%; top: 45%; width: min(310px, 21.5vw); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.contact-ambient:has(.fx-planet[data-ready]) { opacity: .92; }
+.contact-ambient:has(.fx-planet[data-ready]) > span { display: none; }
+.fx-planet { position: absolute; inset: -8%; width: 116%; height: 116%; border-radius: 50%; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+.fx-planet:active { cursor: grabbing; }
+
+/* "rotate" is separate from "transform", so existing hover and entry animations still apply. */
+.project-grid, .achievements-cards, .experience-content, .concept-stage, .synveq-panel { perspective: 1100px; }
+.project-card, .achievement-card, .experience-card, .drone-visual, .synveq-hub { rotate: 0 0 1 0deg; }
+.project-card { transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease, opacity 650ms ease, rotate 260ms ease-out; }
+.achievement-card { transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease, rotate 260ms ease-out; }
+.drone-visual, .synveq-hub { transition: rotate 300ms ease-out; }
+[data-fx-active] { rotate: var(--fx-angle); }
+.project-card::after, .achievement-card::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; opacity: 0; pointer-events: none; background: radial-gradient(420px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(170, 185, 255, .15), transparent 65%); transition: opacity 300ms ease; }
+.project-card { position: relative; }
+.project-card[data-fx-active]::after, .achievement-card[data-fx-active]::after { opacity: 1; }
+.synveq-hub[data-fx-active] { transform-style: preserve-3d; }
+.synveq-emblem { transition: translate 300ms ease-out; }
+.synveq-hub[data-fx-active] .synveq-emblem { translate: 0 0 46px; }
+.synveq-hub[data-fx-active] li { translate: 0 0 24px; }
+.primary-cta, .connect-link, .synveq-explore { translate: var(--fx-pull, 0 0); transition: transform .25s ease-out, translate .25s ease-out, border-color .25s, box-shadow .25s, filter .2s, gap .2s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .original-drone-crop { animation: fx-hover 6s ease-in-out infinite; }
+  [data-fx-reveal='out'] { opacity: 0; transform: perspective(900px) translateY(38px) rotateX(-32deg); transform-origin: 50% 100%; }
+  [data-fx-reveal='in'] { animation: fx-reveal .9s cubic-bezier(.2, .75, .25, 1) backwards; animation-delay: calc(var(--fx-order, 0) * 80ms); }
+}
+@keyframes fx-reveal { from { opacity: 0; transform: perspective(900px) translateY(38px) rotateX(-32deg); transform-origin: 50% 100%; } to { opacity: 1; transform: perspective(900px); transform-origin: 50% 100%; } }
+@keyframes fx-hover { 0%, 100% { transform: translateY(3px) scale(1.01); } 50% { transform: translateY(-6px) scale(1.025); } }
+
+@media (max-width: 1100px) { .fx-constellation { left: auto; right: 10px; top: 0; transform: none; width: 165px; opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .fx-progress { display: none; } }
