@@ -419,7 +419,7 @@ const roadmapStages = [
   { title: 'Manual Prototype Development', description: 'Building the first manually controlled drone and establishing flight stability and basic control.' },
   { title: 'Performance Testing', description: 'Evaluating flight stability, control response, power consumption, endurance and overall platform performance.' },
   { title: 'Autonomous Technology Integration', description: 'Developing intelligent navigation, automated flight capabilities, geofencing, failsafe systems and precision landing.' },
-  { title: 'Payload & Performance Scaling', description: 'Improving endurance, optimising the airframe and developing a larger-capacity platform, with a long-term payload ambition of 8&ndash;9 KG.' },
+  { title: 'Payload & Performance Scaling', description: 'Improving endurance, optimising the airframe and developing a larger-capacity platform, with a long-term payload ambition of 8–9 KG.' },
   { title: 'Delivery Operations & Expansion', description: 'Exploring controlled delivery pilots, rooftop landing infrastructure, operational permissions and expansion into suitable service areas.' },
 ]
 
@@ -714,7 +714,7 @@ const achievements = [
     alt: 'Model United Nations conference technology setup',
     className: 'leadership',
     detail:
-      'Coordinated the event&apos;s technology needs and supported smooth digital operations throughout the conference.',
+      'Coordinated the event’s technology needs and supported smooth digital operations throughout the conference.',
   },
   {
     number: '03',
@@ -726,7 +726,7 @@ const achievements = [
     alt: 'Physics, Mathematics and Computer Science textbooks stacked together',
     className: 'academics',
     detail:
-      'Completed Cambridge IGCSE across eight subjects and now continuing with Cambridge AS &amp; A Levels.',
+      'Completed Cambridge IGCSE across eight subjects and now continuing with Cambridge AS & A Levels.',
   },
 ]
 
